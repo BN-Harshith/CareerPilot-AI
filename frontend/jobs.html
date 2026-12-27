@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Jobs | CareerPilot AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body class="dashboard-body">
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4">
+
+        <a
+            class="navbar-brand fw-bold fs-4"
+            href="dashboard.html"
+        >
+            🚀 CareerPilot AI
+        </a>
+
+        <button
+            id="logoutBtn"
+            class="btn btn-outline-light btn-sm"
+        >
+            Logout
+        </button>
+
+    </div>
+
+</nav>
+
+
+<div class="container-fluid">
+
+    <div class="row">
+
+        <!-- SIDEBAR -->
+
+        <aside class="col-md-3 col-lg-2 sidebar p-3">
+
+            <div class="sidebar-section-label">CAREER WORKSPACE</div>
+
+            <a
+                href="dashboard.html"
+                class="sidebar-link"
+            >
+                📊 Dashboard
+            </a>
+
+            <a
+                href="profile.html"
+                class="sidebar-link"
+            >
+                👤 Profile
+            </a>
+
+            <a
+                href="skills.html"
+                class="sidebar-link"
+            >
+                🧠 Skills
+            </a>
+
+            <a
+                href="projects.html"
+                class="sidebar-link"
+            >
+                🚀 Projects
+            </a>
+            <a
+                href="resume.html"
+                class="sidebar-link"
+            >
+                📄 Resume Intelligence
+            </a>
+
+            <a
+                href="jobs.html"
+                class="sidebar-link active"
+            >
+                💼 Jobs
+            </a>
+
+            <a
+                href="applications.html"
+                class="sidebar-link"
+            >
+                📋 Applications
+            </a>
+
+            <a
+                href="interviews.html"
+                class="sidebar-link"
+            >
+                🎤 Interviews
+            </a>
+
+        </aside>
+
+
+        <!-- MAIN -->
+
+        <main class="col-md-9 col-lg-10 p-4 animate-fade-up">
+
+            <div class="mb-4">
+
+                <h2 class="fw-bold">
+                    Job Opportunities
+                </h2>
+
+                <p class="text-secondary">
+                    Discover jobs based on your skills.
+                </p>
+
+            </div>
+
+
+            <div id="message"></div>
+
+            <!-- SEARCH & FILTER -->
+            <div class="card border-0 mb-4">
+                <div class="card-body p-3">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-7">
+                            <input
+                                type="text"
+                                id="jobSearchInput"
+                                class="form-control"
+                                placeholder="Search by role, company, or location..."
+                            >
+                        </div>
+                        <div class="col-md-5">
+                            <select id="jobTypeFilter" class="form-select">
+                                <option value="All">All Job Types</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Contract">Contract</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JOBS -->
+
+            <div
+                id="jobsContainer"
+                class="row g-4"
+            ></div>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+<!-- JOB DETAILS MODAL -->
+
+<div
+    class="modal fade"
+    id="jobModal"
+    tabindex="-1"
+>
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title"
+                    id="jobModalTitle"
+                >
+                    Job Details
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+
+            <div
+                class="modal-body"
+                id="jobModalBody"
+            ></div>
+
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal"
+                >
+                    Close
+                </button>
+
+                <button
+                    id="applyJobBtn"
+                    class="btn btn-primary"
+                >
+                    Apply Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+<script src="js/jobs.js"></script>
+<script src="js/assistant.js"></script>
+
+</body>
+
+</html>

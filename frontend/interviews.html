@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Prep | CareerPilot AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<nav class="navbar navbar-dark">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold fs-4" href="dashboard.html">
+            🚀 CareerPilot AI
+        </a>
+        <button id="logoutBtn" class="btn btn-outline-light btn-sm">Logout</button>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-md-3 col-lg-2 sidebar p-3">
+            <div class="sidebar-section-label">CAREER WORKSPACE</div>
+            <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+            <a href="profile.html" class="sidebar-link">👤 Profile</a>
+            <a href="skills.html" class="sidebar-link">🧠 Skills</a>
+            <a href="projects.html" class="sidebar-link">🚀 Projects</a>
+            <a href="resume.html" class="sidebar-link">📄 Resume Intelligence</a>
+            <a href="jobs.html" class="sidebar-link">💼 Jobs</a>
+            <a href="applications.html" class="sidebar-link">📋 Applications</a>
+            <a href="interviews.html" class="sidebar-link active">🎤 Interviews</a>
+        </aside>
+
+        <main class="col-md-9 col-lg-10 p-4 animate-fade-up">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Interview Prep &amp; Tracker 🎤</h2>
+                    <p class="text-secondary mb-0">
+                        Schedule interviews, auto-generate skill-based practice questions, and save your answers.
+                    </p>
+                </div>
+                <button class="btn btn-primary px-3" data-bs-toggle="modal" data-bs-target="#scheduleInterviewModal">
+                    + Schedule Interview
+                </button>
+            </div>
+
+            <div id="message"></div>
+
+            <div id="interviewsContainer" class="row g-4"></div>
+        </main>
+    </div>
+</div>
+
+<!-- SCHEDULE INTERVIEW MODAL -->
+<div class="modal fade" id="scheduleInterviewModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Schedule Interview &amp; Prep</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label" for="interviewJobId">Target Job (Optional)</label>
+                    <select id="interviewJobId" class="form-select">
+                        <option value="">General / Mock Interview</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="interviewDate">Date &amp; Time</label>
+                    <input type="datetime-local" id="interviewDate" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="interviewNotes">Focus Notes</label>
+                    <textarea id="interviewNotes" class="form-control" rows="3" placeholder="e.g. Round 1 Technical + System Design"></textarea>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="generateQuestionsCheck" checked>
+                    <label class="form-check-label text-secondary small" for="generateQuestionsCheck">
+                        Auto-generate tailored technical &amp; behavioral questions
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="saveInterviewBtn" class="btn btn-primary">Schedule &amp; Generate</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/interviews.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>
