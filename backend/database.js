@@ -1,7 +1,13 @@
 const sqlite3 = require("sqlite3").verbose();
 const path = require("path");
+const fs = require("fs");
 
-const dbPath = path.join(__dirname, "..", "database", "careerpilot.db");
+const dbDir = path.join(__dirname, "..", "database");
+if (!fs.existsSync(dbDir)) {
+    fs.mkdirSync(dbDir, { recursive: true });
+}
+
+const dbPath = path.join(dbDir, "careerpilot.db");
 
 const db = new sqlite3.Database(dbPath, (error) => {
     if (error) {

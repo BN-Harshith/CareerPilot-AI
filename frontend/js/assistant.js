@@ -1,5 +1,5 @@
 (() => {
-    const ASSISTANT_API = "http://localhost:5000/api/assistant";
+    const ASSISTANT_API = `${window.CAREERPILOT_API_URL || "http://localhost:5000/api"}/assistant`;
     const token = localStorage.getItem("token");
     if (!token) return;
 
