@@ -15,6 +15,7 @@ const resumesRoutes = require("./routes/resumes");
 const adminJobsRoutes = require("./routes/adminJobs");
 const interviewsRoutes = require("./routes/interviews");
 const assistantRoutes = require("./routes/assistant");
+const superAdminRoutes = require("./routes/superAdmin");
 
 
 const app = express();
@@ -48,6 +49,7 @@ app.use("/api/resumes", resumesRoutes);
 app.use("/api/admin/jobs", adminJobsRoutes);
 app.use("/api/interviews", interviewsRoutes);
 app.use("/api/assistant", assistantRoutes);
+app.use("/api/super-admin", superAdminRoutes);
 
 // Test & health check routes
 app.get("/", (req, res) => {

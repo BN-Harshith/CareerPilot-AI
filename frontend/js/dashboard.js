@@ -16,9 +16,14 @@ if (user.username) {
     document.getElementById("welcomeMessage").textContent = `Welcome back, ${user.username}! 👋`;
 }
 
-if (user.role === "admin") {
+if (user.role === "admin" || user.role === "super_admin") {
     const adminLink = document.getElementById("adminSidebarLink");
     if (adminLink) adminLink.classList.remove("d-none");
+}
+
+if (user.role === "super_admin") {
+    const superLink = document.getElementById("superAdminSidebarLink");
+    if (superLink) superLink.classList.remove("d-none");
 }
 
 // ======================================

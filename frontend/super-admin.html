@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Admin Console | CareerPilot AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard-body">
+
+<nav class="navbar navbar-dark">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold fs-4" href="super-admin.html">
+            🚀 CareerPilot AI — Super Admin
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <span id="superAdminBadge" class="badge px-3 py-2" style="background:rgba(14,165,233,0.22);color:#7dd3fc;border:1px solid rgba(34,211,238,0.35);">
+                👑 Super Admin
+            </span>
+            <button id="logoutBtn" class="btn btn-outline-light btn-sm">Logout</button>
+        </div>
+    </div>
+</nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <aside class="col-md-3 col-lg-2 sidebar p-3">
+            <div class="sidebar-section-label">SUPER ADMIN</div>
+            <a href="super-admin.html" class="sidebar-link active">👑 Manage Admins &amp; Users</a>
+            <a href="admin-jobs.html" class="sidebar-link">💼 Manage Jobs</a>
+            <a href="dashboard.html" class="sidebar-link">📊 Career Dashboard</a>
+            <a href="jobs.html" class="sidebar-link">🔎 View Jobs</a>
+        </aside>
+
+        <main class="col-md-9 col-lg-10 p-4 animate-fade-up">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1">Access &amp; Role Management 👑</h2>
+                <p class="text-secondary mb-0">
+                    Create Admin accounts, manage standard users, and control platform permissions.
+                </p>
+            </div>
+
+            <div id="message"></div>
+
+            <!-- SUMMARY STATS -->
+            <div class="row g-3 g-lg-4 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <p class="text-secondary small mb-1">Total Accounts</p>
+                        <h2 id="totalAccountsCount" class="fw-bold metric-number mb-0">0</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">🛡️</div>
+                        <p class="text-secondary small mb-1">Admins</p>
+                        <h2 id="adminsCount" class="fw-bold metric-number mb-0">0</h2>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">👤</div>
+                        <p class="text-secondary small mb-1">Standard Users</p>
+                        <h2 id="usersCount" class="fw-bold metric-number mb-0">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREATE ADMIN / USER -->
+            <div class="card border-0 mb-4">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">➕ Create Admin or User Account</h4>
+                    <form id="createAccountForm">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label" for="newUsername">Username</label>
+                                <input type="text" id="newUsername" class="form-control" placeholder="e.g. hiring_admin" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="newEmail">Email</label>
+                                <input type="email" id="newEmail" class="form-control" placeholder="admin@company.com" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="newPassword">Password</label>
+                                <input type="password" id="newPassword" class="form-control" placeholder="Min 6 characters" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="newRole">Access Role</label>
+                                <select id="newRole" class="form-select">
+                                    <option value="admin" selected>Admin (Manage Jobs)</option>
+                                    <option value="user">User (Candidate)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" id="createAccountBtn" class="btn btn-primary px-4">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ACCOUNTS LIST -->
+            <div class="card border-0">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-3">📋 Registered Accounts</h4>
+                    <div id="accountsContainer" class="d-flex flex-column gap-3">
+                        <p class="text-secondary mb-0">Loading accounts...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/super-admin.js"></script>
+<script src="js/assistant.js"></script>
+</body>
+</html>

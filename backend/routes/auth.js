@@ -51,12 +51,12 @@ router.post("/register", async (req, res) => {
                 // Hash password
                 const hashedPassword = await bcrypt.hash(password, 10);
 
-                // Insert user
+                // Insert user (public registration always creates a standard 'user' account)
                 db.run(
                     `INSERT INTO users 
-                    (username, email, password)
-                    VALUES (?, ?, ?)`,
-                    [username, email, hashedPassword],
+                    (username, email, password, role)
+                    VALUES (?, ?, ?, 'user')`,
+                    [username.trim(), email.trim(), hashedPassword],
                     function (error) {
 
                         if (error) {
@@ -123,11 +123,12 @@ router.post("/login", (req, res) => {
                     error: "Invalid email or password"
                 });
             }
+            const role = user.role || "user";
             const token = jwt.sign(
                 {
                     userId: user.id,
                     email: user.email,
-                    role: user.role
+                    role
                 },
                 JWT_SECRET,
                 {
@@ -142,7 +143,7 @@ router.post("/login", (req, res) => {
                     id: user.id,
                     username: user.username,
                     email: user.email,
-                    role: user.role || "user"
+                    role
                 }
             });
         }

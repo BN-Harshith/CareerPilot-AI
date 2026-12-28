@@ -185,28 +185,30 @@ async function seedDatabase() {
         }
     }
 
-    // 3. Seed Admin user
-    const adminEmail = process.env.ADMIN_EMAIL || "admin@careerpilot.ai";
-    const adminPassword = process.env.ADMIN_PASSWORD || "Admin@123";
-    const existingAdmin = await dbGet(`SELECT id, role FROM users WHERE email = ?`, [adminEmail]);
+    // 3. Seed Super Admin user (can create/manage Admins & Users)
+    const superAdminEmail = process.env.SUPER_ADMIN_EMAIL || "superadmin@careerpilot.ai";
+    const superAdminPassword = process.env.SUPER_ADMIN_PASSWORD || "SuperAdmin@123";
+    const existingSuperAdmin = await dbGet(`SELECT id, role FROM users WHERE email = ?`, [
+        superAdminEmail
+    ]);
 
-    let adminCreated = false;
-    if (!existingAdmin) {
-        const hashed = await bcrypt.hash(adminPassword, 10);
+    let superAdminCreated = false;
+    if (!existingSuperAdmin) {
+        const hashed = await bcrypt.hash(superAdminPassword, 10);
         await dbRun(
-            `INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'admin')`,
-            ["admin", adminEmail, hashed]
+            `INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, 'super_admin')`,
+            ["superadmin", superAdminEmail, hashed]
         );
-        adminCreated = true;
-    } else if (existingAdmin.role !== "admin") {
-        await dbRun(`UPDATE users SET role = 'admin' WHERE id = ?`, [existingAdmin.id]);
+        superAdminCreated = true;
+    } else if (existingSuperAdmin.role !== "super_admin") {
+        await dbRun(`UPDATE users SET role = 'super_admin' WHERE id = ?`, [existingSuperAdmin.id]);
     }
 
     return {
         skillsSeeded: SEED_SKILLS.length,
         jobsCreated,
-        adminEmail,
-        adminCreated
+        superAdminEmail,
+        superAdminCreated
     };
 }
 

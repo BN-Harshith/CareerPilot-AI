@@ -166,7 +166,10 @@ if (loginForm) {
 
             setTimeout(() => {
 
-                if (data.user && data.user.role === "admin") {
+                const role = data.user && data.user.role;
+                if (role === "super_admin") {
+                    window.location.href = "super-admin.html";
+                } else if (role === "admin") {
                     window.location.href = "admin-jobs.html";
                 } else {
                     window.location.href = "dashboard.html";
@@ -188,18 +191,4 @@ if (loginForm) {
 
     });
 
-}
-
-// ======================================
-// QUICK ADMIN DEMO FILL
-// ======================================
-
-const fillAdminBtn = document.getElementById("fillAdminBtn");
-if (fillAdminBtn) {
-    fillAdminBtn.addEventListener("click", () => {
-        const emailEl = document.getElementById("email");
-        const passEl = document.getElementById("password");
-        if (emailEl) emailEl.value = "admin@careerpilot.ai";
-        if (passEl) passEl.value = "Admin@123";
-    });
 }

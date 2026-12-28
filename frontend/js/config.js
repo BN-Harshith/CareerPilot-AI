@@ -5,7 +5,7 @@
         window.location.protocol === "file:";
 
     // After deploying your backend on Render, paste your Render URL below (keep /api at the end):
-    const PROD_API_URL = "https://careerpilot-ai-api.onrender.com/api";
+    const PROD_API_URL = "https://careerpilot-ai-hryg.onrender.com/";
 
     window.CAREERPILOT_API_URL = isLocal
         ? "http://localhost:5000/api"

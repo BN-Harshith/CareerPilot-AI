@@ -14,8 +14,13 @@ if (!token) {
 }
 
 const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
-if (currentUser.role !== "admin") {
+if (currentUser.role !== "admin" && currentUser.role !== "super_admin") {
     window.location.href = "dashboard.html";
+}
+
+if (currentUser.role === "super_admin") {
+    const superLink = document.getElementById("superAdminSidebarLink");
+    if (superLink) superLink.classList.remove("d-none");
 }
 
 
